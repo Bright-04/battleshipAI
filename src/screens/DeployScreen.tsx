@@ -1,5 +1,11 @@
 import { RotateCw, Shuffle, Trash2 } from 'lucide-react';
-import { type PointerEvent as ReactPointerEvent, useEffect, useRef, useState } from 'react';
+import {
+  type MouseEvent,
+  type PointerEvent as ReactPointerEvent,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import { AIS, type AiId } from '../ai/index.ts';
 import { shipAt } from '../game/battle.ts';
 import { canPlace, cellsOf, isComplete, lengthOf, place, randomFleet } from '../game/fleet.ts';
@@ -40,6 +46,13 @@ function placementAt(ship: ShipId, cell: Cell, vertical: boolean, grip = 0): Pla
   return { ship, start: cellAt(row, column), vertical };
 }
 
+/** The drag after the pointer has moved. */
+function follow(drag: Drag, { clientX, clientY }: PointerEvent, water: Element): Drag {
+  const distance = Math.hypot(clientX - drag.from.x, clientY - drag.from.y);
+  if (!drag.moving && distance < DRAG_THRESHOLD) return drag;
+  return { ...drag, moving: true, over: cellUnder(water, clientX, clientY) };
+}
+
 export function DeployScreen(props: {
   opponent: AiId;
   fleet: Fleet;
@@ -56,8 +69,10 @@ export function DeployScreen(props: {
   const [drag, setDrag] = useState<Drag | null>(null);
   const [message, setMessage] = useState('');
   const water = useRef<HTMLDivElement>(null);
-  /** A drag ends with a click on the same element, which must not act again. */
+  /** Whether the last press became a drag. The click that may follow must not act again. */
   const dragged = useRef(false);
+  /** Keyboard clicks have no click count, and never belong to a drag. */
+  const endsDrag = (event: MouseEvent) => dragged.current && event.detail > 0;
 
   const placed = fleet.find((placement) => placement.ship === selected);
   const ready = isComplete(fleet);
@@ -98,8 +113,8 @@ export function DeployScreen(props: {
     setMessage('');
   };
 
-  const pressCell = (cell: Cell) => {
-    if (dragged.current) return;
+  const pressCell = (cell: Cell, event: MouseEvent) => {
+    if (endsDrag(event)) return;
     const there = shipAt(fleet, cell);
     if (there && there.ship !== selected) select(there.ship);
     else if (there) rotate();
@@ -126,17 +141,14 @@ export function DeployScreen(props: {
   useEffect(() => {
     if (!isDragging) return;
     const move = (event: PointerEvent) =>
-      setDrag((old) => {
-        if (!old || !water.current) return old;
-        const distance = Math.hypot(event.clientX - old.from.x, event.clientY - old.from.y);
-        if (!old.moving && distance < DRAG_THRESHOLD) return old;
-        const over = cellUnder(water.current, event.clientX, event.clientY);
-        return { ...old, moving: true, over };
-      });
-    const drop = () => {
-      const { drag: ended, tryPlace: put } = latest.current;
+      setDrag((old) => old && water.current && follow(old, event, water.current));
+    const drop = (event: PointerEvent) => {
+      const { drag: started, tryPlace: put } = latest.current;
       setDrag(null);
-      if (!ended?.moving) return;
+      if (!started || !water.current) return;
+      // Read the release itself: React may not have drawn the last movement yet.
+      const ended = follow(started, event, water.current);
+      if (!ended.moving) return;
       dragged.current = true;
       setSelected(ended.ship);
       if (ended.over === null) setMessage('Drop ships on the board.');
@@ -212,7 +224,7 @@ export function DeployScreen(props: {
                     className="dock-ship"
                     aria-pressed={selected === id}
                     data-placed={isPlaced || undefined}
-                    onClick={() => !dragged.current && select(id)}
+                    onClick={(event) => !endsDrag(event) && select(id)}
                     onPointerDown={(event) =>
                       grab(event, id, selected === id ? vertical : false, 0)
                     }

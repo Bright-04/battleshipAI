@@ -1,5 +1,6 @@
 import {
   type KeyboardEvent,
+  type MouseEvent,
   type PointerEvent,
   type RefObject,
   useMemo,
@@ -42,7 +43,7 @@ type Props = {
   /** Turn the sonar sweep, while someone is searching these waters. */
   sweeping?: boolean;
   /** Without it the board is only for reading. */
-  onCell?: ((cell: Cell) => void) | undefined;
+  onCell?: ((cell: Cell, event: MouseEvent) => void) | undefined;
   onHover?: (cell: Cell | null) => void;
   onGrab?: (cell: Cell, event: PointerEvent) => void;
   /** A ship drawn on trial. */
@@ -182,7 +183,7 @@ export function Board(props: Props) {
                           : undefined
                       }
                       data-ship={(onGrab && shipAt(side.fleet, cell) !== undefined) || undefined}
-                      onClick={() => onCell?.(cell)}
+                      onClick={(event) => onCell?.(cell, event)}
                       onKeyDown={(event) => move(event, cell)}
                       onFocus={() => {
                         setCurrent(cell);

@@ -46,6 +46,40 @@ test('a bad drop puts the ship back', async ({ page }) => {
   await expect(shipCells(page, 'Carrier')).toHaveCount(5);
 });
 
+test('the keyboard still works after a drag', async ({ page }) => {
+  const water = yourWaters(page);
+  await drag(page, page.getByRole('button', { name: /^Cruiser/ }), await centre(cellIn(water, 22)));
+  await cellIn(water, 70).focus();
+  await page.keyboard.press('Enter');
+  expect(await names(shipCells(page, 'Carrier'))).toEqual(['H1', 'H2', 'H3', 'H4', 'H5']);
+});
+
+test('a quick drop lands where the pointer was released', async ({ page }) => {
+  const from = await centre(page.getByRole('button', { name: /^Cruiser/ }));
+  const to = await centre(cellIn(yourWaters(page), 22));
+  // The release arrives before the page can react to any movement.
+  await page.getByRole('button', { name: /^Cruiser/ }).evaluate(
+    (ship, [down, up]) => {
+      const send = (
+        type: string,
+        [clientX, clientY]: readonly [number, number],
+        target: EventTarget,
+      ) => target.dispatchEvent(new PointerEvent(type, { clientX, clientY, bubbles: true }));
+      send('pointerdown', down, ship);
+      return new Promise<void>((done) =>
+        setTimeout(() => {
+          send('pointermove', up, window);
+          send('pointerup', up, window);
+          done();
+        }, 100),
+      );
+    },
+    [from, to] as const,
+  );
+  await expect(shipCells(page, 'Cruiser')).toHaveCount(3);
+  expect(await names(shipCells(page, 'Cruiser'))).toEqual(['C3', 'C4', 'C5']);
+});
+
 test('places the fleet by keyboard only', async ({ page }) => {
   await cellIn(yourWaters(page), 0).focus();
   for (const key of ['ArrowDown', 'ArrowDown', 'ArrowRight', 'ArrowRight', 'Tab']) {
