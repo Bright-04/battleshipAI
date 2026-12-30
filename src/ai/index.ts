@@ -45,3 +45,6 @@ export const AIS: Record<AiId, Ai> = {
       random() < EXPLORATION ? anywhere(known, random) : best(geneticScores(known), random),
   },
 };
+
+export const isAiId = (value: unknown): value is AiId =>
+  typeof value === 'string' && Object.hasOwn(AIS, value);
