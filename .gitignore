@@ -1,3 +1,37 @@
+# Dependencies and build output
+node_modules/
+dist/
+*.tsbuildinfo
+npm-debug.log*
+
+# Desktop app
+src-tauri/target/
+src-tauri/gen/
+
+# Cloudflare
+.wrangler/
+.dev.vars*
+
+# Playwright
+test-results/
+playwright-report/
+blob-report/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editors and OS
+.vs/
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python version (before v2)
 __pycache__/
-test.*
-moves.txt
