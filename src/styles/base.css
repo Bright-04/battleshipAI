@@ -1,0 +1,258 @@
+:root {
+  --abyss: #07161c;
+  --deep: #0a1e25;
+  --hull: #0e272f;
+  --raised: #163740;
+  --line: #24505c;
+  --foam: #dcefeb;
+  --mist: #93b4b4;
+  --phosphor: #7fe0c3;
+  --flare: #ff8052;
+  --brass: #e8bd62;
+
+  --text: "Barlow", system-ui, sans-serif;
+  --label: "Barlow Condensed", "Barlow", system-ui, sans-serif;
+  --stencil: "Saira Stencil One", "Barlow Condensed", sans-serif;
+
+  --radius: 6px;
+  --quick: 160ms cubic-bezier(0.2, 0.7, 0.3, 1);
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--abyss);
+  color: var(--foam);
+  font: 400 1rem / 1.5 var(--text);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: radial-gradient(120% 80% at 70% 0%, #0f2d37, transparent 70%) no-repeat;
+}
+
+h1,
+h2,
+p,
+ul,
+ol,
+figure,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: var(--phosphor);
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button,
+label,
+select,
+summary {
+  cursor: pointer;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 3px solid var(--foam);
+  outline-offset: 2px;
+}
+
+main:focus {
+  outline: none;
+}
+
+svg.lucide {
+  width: 1.25em;
+  height: 1.25em;
+  flex: none;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.4rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--hull);
+  color: var(--foam);
+  font: 600 1.15rem / 1.2 var(--label);
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition:
+    background var(--quick),
+    border-color var(--quick);
+}
+
+.button:hover:not(:disabled) {
+  background: var(--raised);
+  border-color: var(--mist);
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.button-primary {
+  border-color: var(--phosphor);
+  background: var(--phosphor);
+  color: var(--abyss);
+}
+
+.button-primary:hover:not(:disabled) {
+  background: #a5f0d9;
+  border-color: #a5f0d9;
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--foam);
+  transition: background var(--quick);
+}
+
+.icon-button:hover {
+  background: var(--raised);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+dialog {
+  width: min(34rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 1.25rem 1.5rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--hull);
+  color: var(--foam);
+  overflow: auto;
+}
+
+dialog::backdrop {
+  background: rgb(3 11 14 / 72%);
+}
+
+dialog > * + * {
+  margin-top: 1rem;
+}
+
+dialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+dialog h2 {
+  font: 600 1.75rem / 1.2 var(--label);
+}
+
+dialog header .icon-button {
+  margin-right: -0.75rem;
+}
+
+.steps {
+  display: grid;
+  gap: 0.6rem;
+  padding-left: 1.25rem;
+}
+
+.save-score {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.save-score div {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.save-score input {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0 0.8rem;
+  border: 1px solid var(--mist);
+  border-radius: var(--radius);
+  background: var(--abyss);
+}
+
+.scores {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.scores th {
+  color: var(--mist);
+  font: 500 1rem / 1.4 var(--label);
+}
+
+.scores th,
+.scores td {
+  padding: 0.35rem 0.4rem 0.35rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.scores td:nth-child(3) {
+  color: var(--brass);
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

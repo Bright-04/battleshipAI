@@ -17,7 +17,8 @@
     "test:e2e": "playwright test -c e2e",
     "strength": "node scripts/strength.ts",
     "deploy": "npm run build && wrangler pages deploy --branch master --commit-dirty=true",
-    "tauri": "tauri"
+    "tauri": "tauri",
+    "icons": "node scripts/icons.ts"
   },
   "dependencies": {
     "@fontsource/barlow": "^6.0.1",

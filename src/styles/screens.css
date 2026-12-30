@@ -1,0 +1,423 @@
+.screen {
+  display: grid;
+  gap: 1rem;
+  width: min(100%, 80rem);
+  margin: 0 auto;
+  padding: max(0.75rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
+    max(1.25rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+}
+
+.screen > *,
+.boards > *,
+.deploy > * {
+  min-width: 0;
+}
+
+.status {
+  min-height: 3em;
+  color: var(--mist);
+}
+
+.status b {
+  color: var(--foam);
+  font-weight: 500;
+}
+
+/* Start */
+
+.screen-home {
+  gap: 2rem;
+  padding-top: max(2rem, env(safe-area-inset-top));
+}
+
+.intro {
+  display: grid;
+  gap: 1.5rem;
+  align-content: center;
+}
+
+.wordmark {
+  font: 400 clamp(3rem, 15vw, 6rem) / 0.9 var(--stencil);
+  letter-spacing: -0.01em;
+}
+
+.wordmark span {
+  color: var(--phosphor);
+}
+
+.lead {
+  max-width: 30rem;
+  font-size: 1.2rem;
+}
+
+.opponents {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.opponents legend {
+  padding: 0;
+  margin-bottom: 0.6rem;
+  color: var(--mist);
+}
+
+.opponents label {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.75rem;
+  align-items: center;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--deep);
+  transition:
+    background var(--quick),
+    border-color var(--quick);
+}
+
+.opponents label:hover {
+  background: var(--hull);
+}
+
+.opponents label:has(:checked) {
+  border-color: var(--phosphor);
+  background: var(--hull);
+}
+
+.opponents label:has(:focus-visible) {
+  outline: 3px solid var(--foam);
+  outline-offset: 2px;
+}
+
+.opponents input,
+.speeds input {
+  accent-color: var(--phosphor);
+}
+
+.opponents input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  outline: none;
+}
+
+.opponent-name {
+  font: 600 1.35rem / 1.2 var(--label);
+}
+
+.opponent-summary {
+  grid-column: 2;
+  color: var(--mist);
+}
+
+.extras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.extras > * {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--foam);
+  text-decoration: none;
+}
+
+.extras > :hover {
+  color: var(--phosphor);
+  text-decoration: underline;
+}
+
+.hunt {
+  container-type: inline-size;
+  display: grid;
+  gap: 0.75rem;
+  width: min(100%, 36rem);
+  justify-self: center;
+}
+
+.hunt figcaption,
+.credits {
+  color: var(--mist);
+  font-size: 0.95rem;
+}
+
+.hunt b {
+  color: var(--brass);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 60rem) {
+  .screen-home {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.5rem 4rem;
+    min-height: 100dvh;
+    align-content: center;
+  }
+
+  .wordmark {
+    font-size: clamp(4rem, 6.4vw, 5.6rem);
+  }
+
+  .hunt {
+    width: min(100%, 36rem, calc(100dvh - 11rem));
+  }
+
+  .credits {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Bar above the other screens */
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: -0.6rem;
+}
+
+.top-bar h1 {
+  flex: 1;
+  font: 600 1.5rem / 1.2 var(--label);
+}
+
+/* Placing ships */
+
+.deploy {
+  display: grid;
+  gap: 1rem;
+}
+
+.deploy > .board {
+  max-width: 38rem;
+  justify-self: center;
+}
+
+.yard {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+.dock {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 0.5rem;
+}
+
+.dock-ship {
+  display: grid;
+  gap: 0.35rem;
+  width: 100%;
+  height: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--deep);
+  text-align: left;
+  cursor: grab;
+  touch-action: none;
+  transition:
+    background var(--quick),
+    border-color var(--quick);
+}
+
+.dock-ship:hover {
+  background: var(--raised);
+}
+
+.dock-ship[aria-pressed="true"] {
+  border-color: var(--phosphor);
+  background: var(--hull);
+}
+
+.dock-shape {
+  display: block;
+  height: 1.5rem;
+}
+
+.dock-shape .ship-shape {
+  width: auto;
+}
+
+.dock-ship[data-placed] .dock-shape {
+  opacity: 0.35;
+}
+
+.dock-name {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font: 600 1.1rem / 1.2 var(--label);
+}
+
+.dock-name small,
+.waters h2 small {
+  color: var(--mist);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.tools .button {
+  padding-inline: 0.5rem;
+}
+
+@media (min-width: 60rem) {
+  .deploy {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    gap: 3rem;
+  }
+
+  .deploy > .board {
+    max-width: min(100%, calc(100dvh - 6.5rem), 46rem);
+  }
+
+  .dock {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Battles */
+
+.boards {
+  display: grid;
+  gap: 1rem;
+}
+
+.waters {
+  container-type: inline-size;
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+}
+
+.waters h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1rem;
+  font: 600 1.3rem / 1.3 var(--label);
+  font-variant-numeric: tabular-nums;
+}
+
+.waters .water {
+  transition: border-color var(--quick);
+}
+
+.boards[data-turn="you"] .waters-enemy .water {
+  border-color: var(--phosphor);
+}
+
+.status-battle {
+  min-height: 0;
+}
+
+.status-battle span {
+  display: block;
+  min-height: 1.5em;
+}
+
+.status-battle[data-turn="you"] b {
+  color: var(--phosphor);
+}
+
+.battle-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+}
+
+.switch input {
+  appearance: none;
+  position: relative;
+  width: 2.75rem;
+  height: 1.5rem;
+  margin: 0;
+  border: 1px solid var(--mist);
+  border-radius: 1rem;
+  background: var(--abyss);
+  cursor: pointer;
+  transition: background var(--quick);
+}
+
+.switch input::before {
+  content: "";
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--mist);
+  transition: translate var(--quick);
+}
+
+.switch input:checked {
+  border-color: var(--brass);
+  background: var(--brass);
+}
+
+.switch input:checked::before {
+  background: var(--abyss);
+  translate: 1.25rem;
+}
+
+.speeds {
+  display: flex;
+  gap: 1rem;
+}
+
+.speeds label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+}
+
+select {
+  min-height: 44px;
+  padding: 0 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--deep);
+  font: inherit;
+}
+
+@media (min-width: 48rem) {
+  .boards {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2.5rem;
+    width: min(100%, calc((100dvh - 19rem) * 2 + 2.5rem));
+    min-width: min(100%, 44rem);
+    margin: 0 auto;
+  }
+
+  .status-battle {
+    text-align: center;
+  }
+
+  .battle-tools {
+    justify-content: center;
+  }
+}
