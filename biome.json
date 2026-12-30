@@ -10,9 +10,7 @@
       "!**/test-results",
       "!**/playwright-report",
       "!src-tauri/target",
-      "!src-tauri/gen",
-      "!strategies",
-      "!battleship_high_scores.json"
+      "!src-tauri/gen"
     ]
   },
   "formatter": {
