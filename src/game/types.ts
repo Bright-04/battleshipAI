@@ -37,6 +37,9 @@ export const columnOf = (cell: Cell): number => cell % SIZE;
 export const isOnBoard = (cell: Cell): boolean =>
   Number.isInteger(cell) && cell >= 0 && cell < CELLS;
 
+/** Such as "1 shot" or "17 shots". */
+export const countShots = (count: number): string => `${count} ${count === 1 ? 'shot' : 'shots'}`;
+
 /** The name printed on the board's edges, such as B4. */
 export const cellName = (cell: Cell): string =>
   `${String.fromCharCode(65 + rowOf(cell))}${columnOf(cell) + 1}`;

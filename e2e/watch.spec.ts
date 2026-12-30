@@ -3,7 +3,7 @@ import { expect, test } from './game.ts';
 test('two AIs play to the end, and pause on request', async ({ page }) => {
   await page.clock.install();
   await page.goto('/#/watch');
-  const shots = page.getByText(/^\d+ shots taken$/);
+  const shots = page.getByText(/^\d+ shots? taken$/);
   await page.clock.runFor(500);
   await page.getByRole('button', { name: 'Pause' }).click();
   const paused = await shots.allTextContents();

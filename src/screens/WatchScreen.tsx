@@ -7,7 +7,7 @@ import { type Pilots, useAiTurns } from '../app/useAiTurns.ts';
 import { useShotSounds } from '../app/useShotSounds.ts';
 import { startBattle } from '../game/battle.ts';
 import { randomFleet } from '../game/fleet.ts';
-import type { Player } from '../game/types.ts';
+import { countShots, type Player } from '../game/types.ts';
 import { Board } from '../ui/Board.tsx';
 import { FleetStatus } from '../ui/FleetStatus.tsx';
 import { HeatLegend } from '../ui/HeatLegend.tsx';
@@ -82,7 +82,7 @@ export function WatchScreen(props: {
                     ))}
                   </select>
                 </label>
-                <small>{side.shots.length} shots taken</small>
+                <small>{countShots(side.shots.length)} taken</small>
               </h2>
               <Board
                 name={`${SIDE_NAMES[player]} waters`}

@@ -8,7 +8,7 @@ import { useAiTurns } from '../app/useAiTurns.ts';
 import { hrefOf } from '../app/useRoute.ts';
 import { useShotSounds } from '../app/useShotSounds.ts';
 import { fire, shipAt, sunkShips } from '../game/battle.ts';
-import { type Battle, type Cell, cellName, type Side } from '../game/types.ts';
+import { type Battle, type Cell, cellName, countShots, type Side } from '../game/types.ts';
 import { Board, shipName } from '../ui/Board.tsx';
 import { Dialog } from '../ui/Dialog.tsx';
 import { FleetStatus } from '../ui/FleetStatus.tsx';
@@ -140,7 +140,7 @@ export function BattleScreen(props: {
       <div className="boards" data-turn={yourTurn ? 'you' : 'enemy'}>
         <section className="waters waters-enemy">
           <h2>
-            Enemy waters <small>{theirs.shots.length} shots</small>
+            Enemy waters <small>{countShots(theirs.shots.length)}</small>
           </h2>
           <Board
             name="Enemy waters"
@@ -152,7 +152,7 @@ export function BattleScreen(props: {
         </section>
         <section className="waters waters-yours">
           <h2>
-            Your waters <small>{yours.shots.length} shots</small>
+            Your waters <small>{countShots(yours.shots.length)}</small>
           </h2>
           <Board
             name="Your waters"

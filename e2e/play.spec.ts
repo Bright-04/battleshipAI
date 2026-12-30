@@ -23,20 +23,20 @@ test('wins a battle, saves the score and finds it again', async ({ page }) => {
 test('the AI answers each shot, and extra clicks cost nothing', async ({ page }) => {
   await startBattle(page);
   const { ships, empty } = await enemyCells(page);
-  const shots = page.getByText(/^\d+ shots$/);
+  const shots = page.getByText(/^\d+ shots?$/);
   await cellIn(enemyWaters(page), empty).click();
   await expect(page.getByRole('status')).toContainText('Probability is searching your waters');
 
   // During the AI's turn.
   await cellIn(enemyWaters(page), ships[0] ?? 0).click({ force: true });
-  await expect(shots).toHaveText(['1 shots', '0 shots']);
+  await expect(shots).toHaveText(['1 shot', '0 shots']);
   await page.clock.runFor(1000);
   await expect(page.getByRole('status')).toContainText('Your turn');
-  await expect(shots).toHaveText(['1 shots', '1 shots']);
+  await expect(shots).toHaveText(['1 shot', '1 shot']);
 
   // On a used cell.
   await cellIn(enemyWaters(page), empty).click({ force: true });
-  await expect(shots).toHaveText(['1 shots', '1 shots']);
+  await expect(shots).toHaveText(['1 shot', '1 shot']);
   await expect(page.getByRole('status')).toContainText('Your turn');
 });
 

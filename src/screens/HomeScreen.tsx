@@ -9,7 +9,7 @@ import { useAiTurns } from '../app/useAiTurns.ts';
 import { hrefOf } from '../app/useRoute.ts';
 import { startBattle } from '../game/battle.ts';
 import { randomFleet } from '../game/fleet.ts';
-import type { Battle } from '../game/types.ts';
+import { type Battle, countShots } from '../game/types.ts';
 import { Board } from '../ui/Board.tsx';
 import { Dialog } from '../ui/Dialog.tsx';
 import { ScoreTable } from '../ui/ScoreTable.tsx';
@@ -38,8 +38,8 @@ function Hunt({ ai }: { ai: AiId }) {
         sweeping
       />
       <figcaption>
-        Live: {AIS[ai].name} hunting a random fleet. <b>{side.shots.length} shots</b> so far. The
-        glow is where it wants to fire next.
+        Live: {AIS[ai].name} hunting a random fleet. <b>{countShots(side.shots.length)}</b> so far.
+        The glow is where it wants to fire next.
       </figcaption>
     </figure>
   );
